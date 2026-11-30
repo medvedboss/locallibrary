@@ -1,0 +1,18 @@
+{% extends "base_generic.html" %}
+
+{% block title %}Все авторы — LocalLibrary{% endblock %}
+
+{% block content %}
+  <h1>Список авторов</h1>
+  {% if author_list %}
+    <ul>
+      {% for author in author_list %}
+        <li>
+          {{ author.last_name }}, {{ author.first_name }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>В каталоге пока нет авторов.</p>
+  {% endif %}
+{% endblock %}

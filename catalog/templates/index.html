@@ -1,0 +1,20 @@
+{% extends "base_generic.html" %}
+
+{% block title %}Главная — LocalLibrary{% endblock %}
+
+{% block content %}
+  <h1>Главная страница LocalLibrary</h1>
+  <p>Добро пожаловать в каталог местной библиотеки.</p>
+
+  <h2>Динамический контент</h2>
+  <p>В каталоге записано:</p>
+  <ul>
+    <li><strong>Книг:</strong> {{ num_books }}</li>
+    <li><strong>Экземпляров:</strong> {{ num_instances }}</li>
+    <li><strong>Экземпляров доступно:</strong> {{ num_instances_available }}</li>
+    <li><strong>Авторов:</strong> {{ num_authors }}</li>
+    <li><strong>Жанров:</strong> {{ num_genres }}</li>
+  </ul>
+
+  <p>Вы посетили эту страницу {{ num_visits }} раз{{ num_visits|pluralize:"а,ов" }}.</p>
+{% endblock %}

@@ -16,6 +16,20 @@
             <li class="list-group-item"><a href="{% url 'books' %}">Все книги</a></li>
             <li class="list-group-item"><a href="{% url 'authors' %}">Все авторы</a></li>
           </ul>
+
+          <ul class="list-group mt-4">
+            {% if user.is_authenticated %}
+              <li class="list-group-item">Пользователь: <strong>{{ user.get_username }}</strong></li>
+              <li class="list-group-item">
+                <form method="post" action="{% url 'logout' %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-link p-0">Выйти</button>
+                </form>
+              </li>
+            {% else %}
+              <li class="list-group-item"><a href="{% url 'login' %}">Войти</a></li>
+            {% endif %}
+          </ul>
         {% endblock %}
       </div>
       <div class="col-sm-9">

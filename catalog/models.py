@@ -1,6 +1,8 @@
 import uuid
 from django.db import models
 from django.urls import reverse
+from django.conf import settings
+from datetime import date
 
 
 class Genre(models.Model):
@@ -53,6 +55,11 @@ class BookInstance(models.Model):
     book = models.ForeignKey('Book', on_delete=models.RESTRICT, null=True)
     imprint = models.CharField(max_length=200)
     due_back = models.DateField(null=True, blank=True)
+    borrower = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+
+    @property
+    def is_overdue(self):
+        return bool(self.due_back and date.today() > self.due_back)
 
     LOAN_STATUS = (
         ('m', 'На обслуживании'),

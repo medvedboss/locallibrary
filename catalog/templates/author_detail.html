@@ -1,0 +1,28 @@
+{% extends "base_generic.html" %}
+
+{% block title %}{{ author.last_name }}, {{ author.first_name }} — LocalLibrary{% endblock %}
+
+{% block content %}
+  <h1>Автор: {{ author.last_name }}, {{ author.first_name }}</h1>
+  <p>
+    {% if author.date_of_birth %}{{ author.date_of_birth }}{% endif %}
+    -
+    {% if author.date_of_death %}{{ author.date_of_death }}{% endif %}
+  </p>
+
+  <div class="mt-4">
+    <h4>Книги автора</h4>
+    {% if author.book_set.all %}
+      <ul>
+        {% for book in author.book_set.all %}
+          <li>
+            <a href="{{ book.get_absolute_url }}">{{ book.title }}</a>
+            <p>{{ book.summary }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>У этого автора пока нет книг в каталоге.</p>
+    {% endif %}
+  </div>
+{% endblock %}

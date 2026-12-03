@@ -33,4 +33,15 @@
       <p>Экземпляров этой книги пока нет.</p>
     {% endfor %}
   </div>
+
+  {% if perms.catalog.change_book %}
+    <p><a href="{% url 'book-update' book.pk %}">Редактировать книгу</a></p>
+  {% endif %}
+  {% if perms.catalog.delete_book %}
+    <p><a href="{% url 'book-delete' book.pk %}">Удалить книгу</a></p>
+  {% endif %}
+
+  {% if book.author and perms.catalog.change_author %}
+    <p><a href="{% url 'author-update' book.author.pk %}">Редактировать автора</a></p>
+  {% endif %}
 {% endblock %}

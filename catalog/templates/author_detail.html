@@ -4,11 +4,13 @@
 
 {% block content %}
   <h1>Автор: {{ author.last_name }}, {{ author.first_name }}</h1>
-  <p>
-    {% if author.date_of_birth %}{{ author.date_of_birth }}{% endif %}
-    -
-    {% if author.date_of_death %}{{ author.date_of_death }}{% endif %}
-  </p>
+  {% if author.date_of_birth or author.date_of_death %}
+    <p>
+      {% if author.date_of_birth %}{{ author.date_of_birth }}{% endif %}
+      -
+      {% if author.date_of_death %}{{ author.date_of_death }}{% endif %}
+    </p>
+  {% endif %}
 
   <div class="mt-4">
     <h4>Книги автора</h4>
@@ -25,4 +27,11 @@
       <p>У этого автора пока нет книг в каталоге.</p>
     {% endif %}
   </div>
+
+  {% if perms.catalog.change_author %}
+    <p><a href="{% url 'author-update' author.pk %}">Редактировать автора</a></p>
+  {% endif %}
+  {% if perms.catalog.delete_author %}
+    <p><a href="{% url 'author-delete' author.pk %}">Удалить автора</a></p>
+  {% endif %}
 {% endblock %}

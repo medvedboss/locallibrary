@@ -32,10 +32,16 @@
             {% endif %}
           </ul>
 
-            {% if perms.catalog.can_mark_returned %}
+          {% if perms.catalog.can_mark_returned %}
             <ul class="list-group mt-4">
               <li class="list-group-item"><strong>Библиотекарь</strong></li>
               <li class="list-group-item"><a href="{% url 'all-borrowed' %}">Все выданные книги</a></li>
+              {% if perms.catalog.add_author %}
+                <li class="list-group-item"><a href="{% url 'author-create' %}">Добавить автора</a></li>
+              {% endif %}
+              {% if perms.catalog.add_book %}
+                <li class="list-group-item"><a href="{% url 'book-create' %}">Добавить книгу</a></li>
+              {% endif %}
             </ul>
           {% endif %}
         {% endblock %}

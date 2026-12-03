@@ -12,10 +12,13 @@
       <div class="col-sm-3 mb-3">
         {% block sidebar %}
           <ul class="list-group">
-            <li class="list-group-item"><a href="{% url 'index' %}">Главная</a></li>
-            <li class="list-group-item"><a href="{% url 'books' %}">Все книги</a></li>
-            <li class="list-group-item"><a href="{% url 'authors' %}">Все авторы</a></li>
-          </ul>
+          <li class="list-group-item"><a href="{% url 'index' %}">Главная</a></li>
+          <li class="list-group-item"><a href="{% url 'books' %}">Все книги</a></li>
+          <li class="list-group-item"><a href="{% url 'authors' %}">Все авторы</a></li>
+          <li class="list-group-item"><a href="{% url 'genres' %}">Все жанры</a></li>
+          <li class="list-group-item"><a href="{% url 'languages' %}">Все языки</a></li>
+        </ul>
+
 
           <ul class="list-group mt-4">
             {% if user.is_authenticated %}
@@ -42,6 +45,12 @@
               {% if perms.catalog.add_book %}
                 <li class="list-group-item"><a href="{% url 'book-create' %}">Добавить книгу</a></li>
               {% endif %}
+              {% if perms.catalog.add_genre %}
+               <li class="list-group-item"><a href="{% url 'genre-create' %}">Добавить жанр</a></li>
+              {% endif %}
+              {% if perms.catalog.add_language %}
+               <li class="list-group-item"><a href="{% url 'language-create' %}">Добавить язык</a></li>
+             {% endif %}
             </ul>
           {% endif %}
         {% endblock %}

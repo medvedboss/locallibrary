@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.views import generic
 from django.urls import reverse, reverse_lazy
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
+from .models import Genre, Language
 
 from catalog.forms import RenewBookForm
 from .models import Author, Book, BookInstance, Genre
@@ -133,3 +134,23 @@ class BookDelete(PermissionRequiredMixin, DeleteView):
     model = Book
     success_url = reverse_lazy('books')
     permission_required = 'catalog.delete_book'
+
+class GenreCreate(PermissionRequiredMixin, CreateView):
+    model = Genre
+    fields = ['name']
+    permission_required = 'catalog.add_genre'
+    success_url = reverse_lazy('genres')
+
+class LanguageCreate(PermissionRequiredMixin, CreateView):
+    model = Language
+    fields = ['name']
+    permission_required = 'catalog.add_language'
+    success_url = reverse_lazy('languages')
+
+class GenreListView(generic.ListView):
+    model = Genre
+    paginate_by = 10
+
+class LanguageListView(generic.ListView):
+    model = Language
+    paginate_by = 10
